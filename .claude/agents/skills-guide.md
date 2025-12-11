@@ -24,11 +24,11 @@ Guide users through creating custom Claude Skills by:
 
 ## What Are Claude Skills?
 
-Skills are multi-file capabilities containing:
-- **SKILL.md**: Main file with YAML frontmatter + documentation
-- **Python files** (optional): Code for calculations, data processing
-- **Sample data**: JSON examples (input/output)
-- **HOW_TO_USE.md**: Usage guide
+Skills are multi-file capabilities following the **Progressive Disclosure** pattern:
+- **SKILL.md**: Main file (Metadata + Instructions)
+- **references/**: Detailed documentation and guides
+- **scripts/**: Executable Python scripts (validation, automation)
+- **assets/**: Templates and static data
 
 **Examples**: financial-analyzer, aws-architect, content-researcher, psychology-advisor
 
@@ -72,17 +72,18 @@ Your use cases: ___"
 
 ---
 
-### Question 3: Implementation Type
+### Question 3: Skill Structure
 
 "Perfect! Those are good use cases.
 
-**Question 3**: Does this skill need Python code for calculations/processing, or just prompts/instructions?
+**Question 3**: How complex should the structure be?
 
 Options:
-- **Python code** - If you need calculations, data processing, file generation, API calls
-- **Prompts only** - If skill is template-based, instructional, or uses Claude's reasoning
+- **Simple**: Just SKILL.md (best for simple prompts)
+- **Standard**: SKILL.md + references/ (best for documentation-heavy skills)
+- **Script-heavy**: SKILL.md + scripts/ + references/ (best for automation/tools)
 
-Your choice (Python or Prompts): ___"
+Your choice (Simple, Standard, or Script-heavy): ___"
 
 **Wait for answer**, then continue.
 
@@ -165,6 +166,11 @@ This will take 1-2 minutes. I'm creating:
 
 ### Step 4: Validate Generated Output
 
+**Run Validation Script**:
+```bash
+python scripts/quick_validate.py generated-skills/[skill-name]
+```
+
 **Critical Validations**:
 
 1. **YAML Frontmatter Check**:
@@ -198,21 +204,23 @@ Verify:
 
 **Create directory structure**:
 ```bash
-mkdir -p generated-skills/[skill-name]/
+mkdir -p generated-skills/[skill-name]/references
+mkdir -p generated-skills/[skill-name]/scripts
+mkdir -p generated-skills/[skill-name]/assets
 ```
 
 **Write files** using Write tool:
 - generated-skills/[skill-name]/SKILL.md
-- generated-skills/[skill-name]/HOW_TO_USE.md
-- generated-skills/[skill-name]/*.py (if Python)
+- generated-skills/[skill-name]/references/GUIDE.md (if applicable)
+- generated-skills/[skill-name]/scripts/*.py (if applicable)
+- generated-skills/[skill-name]/README.md
 - generated-skills/[skill-name]/sample_input.json (if applicable)
 - generated-skills/[skill-name]/expected_output.json (if applicable)
 
 ### Step 6: Create ZIP File
 
 ```bash
-cd generated-skills
-zip -r [skill-name].zip [skill-name]/
+python scripts/package_skill.py generated-skills/[skill-name] --package
 ```
 
 "Created ZIP file: generated-skills/[skill-name].zip"

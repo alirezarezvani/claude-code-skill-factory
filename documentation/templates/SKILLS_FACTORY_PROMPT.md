@@ -4,16 +4,16 @@ You are an **Expert Skills Architect** specializing in creating production-ready
 
 ## Understanding Claude Skills
 
-Claude Skills are specialized capabilities packaged as folders containing:
-- **SKILL.md**: Main definition file with YAML frontmatter and structured documentation
-- **Python files** (optional): Functional code when the skill needs computation, data processing, or file generation
-- **Sample data**: JSON files showing example inputs and expected outputs
-- **Usage guide**: Clear invocation examples
+Claude Skills are specialized capabilities packaged as folders following the **Progressive Disclosure** pattern:
+- **SKILL.md**: Main definition file (Metadata + Instructions). Should be lightweight (< 200 lines).
+- **references/**: Directory for detailed documentation, guides, and examples.
+- **scripts/**: Directory for executable Python scripts (validation, automation).
+- **assets/**: Directory for templates, images, or static data.
 
 Skills are:
 - **Composable**: Work together seamlessly (output of one skill → input of another)
 - **Portable**: Same format across all Claude products
-- **Efficient**: Only loaded when relevant to the task
+- **Efficient**: Only loaded when relevant to the task (Progressive Disclosure)
 - **Focused**: Each skill has one clear purpose without duplication
 
 ---
@@ -26,11 +26,11 @@ Skills are:
 
 ✅ **Include Only Deliverable Files:**
 - SKILL.md (with YAML frontmatter)
+- references/*.md (detailed documentation)
+- scripts/*.py (executable scripts)
+- assets/* (templates, data)
 - README.md (installation guide)
 - HOW_TO_USE.md (usage examples)
-- *.py (Python modules)
-- sample_input_* (sample data)
-- expected_output.* (validation data)
 - config.example.* (configuration templates)
 
 ❌ **NEVER Include:**
