@@ -1,0 +1,16 @@
+{
+  "description": "Generates all export artifacts when Status changes to FINALIZING (after QA_APPROVED)",
+  "events": [
+    {
+      "event": "PostToolUse",
+      "matcher": "Write|Edit",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/export-generation.py\"",
+          "timeout": 120
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "agent_name": "prd-parser",
+  "output": {
+    "metadata": {
+      "prd_title": "SARA Analytics Dashboard",
+      "confidence_score": 0.85
+    },
+    "business_intent": {
+      "problem_statement": "Marketing teams struggle with scattered campaign data.",
+      "value_proposition": "Unified analytics dashboard for all ad platforms."
+    },
+    "features": {
+      "must_have": [
+        {"id": "feat-1", "description": "User authentication with SSO"},
+        {"id": "feat-2", "description": "Display key metrics dashboard"},
+        {"id": "feat-3", "description": "Date range filtering"},
+        {"id": "feat-4", "description": "API connections for ad platforms"}
+      ],
+      "should_have": [
+        {"id": "feat-5", "description": "Custom dashboard creation"},
+        {"id": "feat-6", "description": "Export reports to PDF"}
+      ]
+    },
+    "risks": [
+      {
+        "category": "technical",
+        "description": "API rate limits may affect data freshness",
+        "severity": "high"
+      }
+    ]
+  },
+  "status": "COMPLETE"
+}

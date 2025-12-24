@@ -1,0 +1,16 @@
+{
+  "description": "Routes QA issues (QA_CONDITIONAL or QA_BLOCKED) back to responsible agents (SARA, THOMAS, DONNA)",
+  "events": [
+    {
+      "event": "PostToolUse",
+      "matcher": "Write|Edit",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/error-router.py\"",
+          "timeout": 30
+        }
+      ]
+    }
+  ]
+}

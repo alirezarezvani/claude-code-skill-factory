@@ -1,0 +1,15 @@
+{
+  "description": "Detects stuck agents and provides recovery options when context.md isn't updated within timeout",
+  "events": [
+    {
+      "event": "Notification",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/timeout-recovery.py\"",
+          "timeout": 10
+        }
+      ]
+    }
+  ]
+}

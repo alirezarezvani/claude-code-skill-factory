@@ -1,0 +1,16 @@
+{
+  "description": "Validates context.md structure and detects conflicts after each agent completion",
+  "events": [
+    {
+      "event": "PostToolUse",
+      "matcher": "Write|Edit",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/context-integrity-check.py\"",
+          "timeout": 30
+        }
+      ]
+    }
+  ]
+}

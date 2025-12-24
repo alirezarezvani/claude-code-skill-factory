@@ -1,0 +1,16 @@
+{
+  "description": "Tracks quality metrics on workflow completion for continuous improvement",
+  "events": [
+    {
+      "event": "PostToolUse",
+      "matcher": "Write|Edit",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/telemetry-metrics.py\"",
+          "timeout": 30
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "context_md": "# PRD Processing Context\n\n**Project**: SARA Analytics Dashboard\n**Started**: 2024-12-24T10:00:00Z\n**Status**: SARA - Processing\n\n---\n\n## Agent Status\n\n| Agent | Role | Status | Last Updated |\n|-------|------|--------|--------------|\n| prd-parser | SARA | [IN_PROGRESS] | 2024-12-24T10:00:00Z |\n| component-analyzer | THOMAS | [PENDING] | - |\n| prompt-generator | DONNA | [PENDING] | - |\n| validation-qa | RACHEL | [PENDING] | - |\n\n---\n\n## SARA Output (prd-parser)\n\n**Completed At**: 2024-12-24T10:05:00Z\n\n### Business Intent\n\n- **Problem**: Marketing teams struggle with scattered campaign data.\n- **Solution**: Unified analytics dashboard for all ad platforms.\n\n### Features (MoSCoW)\n\n- **MUST HAVE** (4): User authentication with SSO, Display key metrics..., Date range filtering, API connections...\n- **SHOULD HAVE** (2): Custom dashboard creation, Export reports to PDF\n\n### Risks Identified\n\n- [HIGH] API rate limits may affect data freshness...",
+  "agent_statuses": {
+    "prd-parser": {
+      "name": "prd-parser",
+      "role": "SARA",
+      "status": "COMPLETE",
+      "last_updated": "2024-12-24T10:05:00Z",
+      "output_summary": "Extracted 4 MUST features"
+    },
+    "component-analyzer": {
+      "name": "component-analyzer",
+      "role": "THOMAS",
+      "status": "PENDING",
+      "last_updated": "-",
+      "output_summary": ""
+    }
+  }
+}

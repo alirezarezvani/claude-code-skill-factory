@@ -1,0 +1,68 @@
+{
+  "output_manifest.json": {
+    "generated_at": "2024-12-24T10:20:00Z",
+    "total_files": 9,
+    "formats": ["json", "md"],
+    "files": [
+      {
+        "name": "prompt-sequence.json",
+        "type": "application/json",
+        "description": "Complete prompt sequence specification (machine-readable)",
+        "size_bytes": 4500
+      },
+      {
+        "name": "prompt-sequence.md",
+        "type": "text/markdown",
+        "description": "Human-readable usage guide with inline instructions",
+        "size_bytes": 3200
+      },
+      {
+        "name": "v0-optimized.json",
+        "type": "application/json",
+        "description": "v0.dev browser-based AI coding platform format",
+        "size_bytes": 3800
+      },
+      {
+        "name": "lovable-formatted.json",
+        "type": "application/json",
+        "description": "Lovable full-stack application builder format",
+        "size_bytes": 3900
+      },
+      {
+        "name": "component-architecture.json",
+        "type": "application/json",
+        "description": "Component architecture reference documentation",
+        "size_bytes": 2800
+      },
+      {
+        "name": "qa-validation-report.md",
+        "type": "text/markdown",
+        "description": "QA validation findings and recommendations",
+        "size_bytes": 2100
+      },
+      {
+        "name": "output-manifest.json",
+        "type": "application/json",
+        "description": "Complete file inventory and metadata",
+        "size_bytes": 1200
+      },
+      {
+        "name": "raw-prompts/00-system-prompt.md",
+        "type": "text/markdown",
+        "description": "System prompt for project context",
+        "size_bytes": 800
+      },
+      {
+        "name": "raw-prompts/01-layout-shell.md",
+        "type": "text/markdown",
+        "description": "Step 1 prompt for LayoutShell component",
+        "size_bytes": 600
+      }
+    ],
+    "validation_summary": {
+      "overall_score": 96,
+      "status": "APPROVED",
+      "total_issues": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Notifies user when export generation completes with file listing, usage instructions, and quality metrics",
+  "events": [
+    {
+      "event": "PostToolUse",
+      "matcher": "Write|Edit",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/export-notification.py\"",
+          "timeout": 30
+        }
+      ]
+    }
+  ]
+}
