@@ -1,0 +1,11 @@
+{
+  "team_name": "DONNA PAULSEN",
+  "version": "1.0.0",
+  "purpose": "PRD  Prompt Sequence Orchestrator",
+  "created_date": "2025-12-24",
+  "components": {
+    "agents": {"count": 4, "list": ["donna-paulsen", "sara-chen", "thomas-jung", "rachel-morrison"]},
+    "skills": {"count": 6},
+    "hooks": {"count": 7}
+  }
+}

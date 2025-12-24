@@ -1,0 +1,180 @@
+{
+  "metadata": {
+    "prd_title": "SARA Analytics Dashboard",
+    "extracted_at": "2024-12-24T10:00:00Z",
+    "confidence_score": 0.85
+  },
+  "business_intent": {
+    "problem_statement": "Marketing teams struggle to understand campaign performance across multiple platforms. Data is scattered, requiring manual spreadsheet work for insights.",
+    "value_proposition": "Unified analytics dashboard aggregating data from Google Ads, Facebook Ads, and LinkedIn Ads into single view.",
+    "target_market": "Marketing teams, enterprise customers",
+    "success_criteria": [
+      "Reduce reporting time by 80%",
+      "100 enterprise customers in year 1",
+      "99.9% uptime",
+      "Dashboard loads in under 2 seconds"
+    ]
+  },
+  "personas": [
+    {
+      "name": "Marketing Manager",
+      "role": "Marketing Manager",
+      "goals": ["See ROI across all campaigns", "Export reports for executives"],
+      "pain_points": ["Frustrated by logging into multiple platforms", "Scattered data sources"],
+      "key_behaviors": ["Executive reporting", "Campaign oversight"]
+    },
+    {
+      "name": "Marketing Analyst",
+      "role": "Marketing Analyst",
+      "goals": ["Deep dive into campaign metrics", "Create custom reports", "Identify underperforming ads"],
+      "pain_points": ["Manual data aggregation", "Limited cross-platform insights"],
+      "key_behaviors": ["Detailed analysis", "Custom report building"]
+    }
+  ],
+  "features": {
+    "must_have": [
+      {
+        "id": "feat-1",
+        "description": "User authentication with SSO",
+        "rationale": "Critical for enterprise",
+        "priority": "MUST"
+      },
+      {
+        "id": "feat-2",
+        "description": "Connect to Google Ads, Facebook Ads, LinkedIn Ads APIs",
+        "rationale": "Required",
+        "priority": "MUST"
+      },
+      {
+        "id": "feat-3",
+        "description": "Display key metrics: impressions, clicks, conversions, cost",
+        "rationale": "Core functionality",
+        "priority": "MUST"
+      },
+      {
+        "id": "feat-4",
+        "description": "Date range filtering",
+        "rationale": "Essential for analysis",
+        "priority": "MUST"
+      }
+    ],
+    "should_have": [
+      {
+        "id": "feat-5",
+        "description": "Custom dashboard creation",
+        "rationale": "Important feature",
+        "priority": "SHOULD"
+      },
+      {
+        "id": "feat-6",
+        "description": "Export to PDF and Excel",
+        "rationale": "Expected capability",
+        "priority": "SHOULD"
+      },
+      {
+        "id": "feat-7",
+        "description": "Campaign comparison view",
+        "rationale": "High priority",
+        "priority": "SHOULD"
+      },
+      {
+        "id": "feat-8",
+        "description": "Automated weekly email reports",
+        "rationale": "Important automation",
+        "priority": "SHOULD"
+      }
+    ],
+    "could_have": [
+      {
+        "id": "feat-9",
+        "description": "AI-powered recommendations",
+        "rationale": "Enhancement",
+        "priority": "COULD"
+      },
+      {
+        "id": "feat-10",
+        "description": "White-label branding options",
+        "rationale": "Future feature",
+        "priority": "COULD"
+      },
+      {
+        "id": "feat-11",
+        "description": "Mobile app version",
+        "rationale": "Nice to have",
+        "priority": "COULD"
+      }
+    ],
+    "wont_have": [
+      {
+        "id": "feat-12",
+        "description": "Direct campaign editing",
+        "rationale": "Use native platforms",
+        "priority": "WON'T"
+      },
+      {
+        "id": "feat-13",
+        "description": "Social media scheduling",
+        "rationale": "Out of scope",
+        "priority": "WON'T"
+      },
+      {
+        "id": "feat-14",
+        "description": "Attribution modeling",
+        "rationale": "Phase 2",
+        "priority": "WON'T"
+      }
+    ]
+  },
+  "constraints": {
+    "technical": [
+      "Must use React for frontend",
+      "Backend API must support 10k concurrent users",
+      "Data refresh every 5 minutes maximum"
+    ],
+    "business": [
+      "100 enterprise customers in year 1"
+    ],
+    "regulatory": [
+      "Compliance with GDPR",
+      "Compliance with SOC2"
+    ],
+    "timeline": []
+  },
+  "risks": [
+    {
+      "category": "technical",
+      "description": "API rate limits may affect data freshness",
+      "severity": "high",
+      "mitigation": "Implement intelligent caching and batch strategies"
+    },
+    {
+      "category": "dependency",
+      "description": "Depends on third-party API stability",
+      "severity": "medium",
+      "mitigation": "Build fallback mechanisms and error handling"
+    },
+    {
+      "category": "scope",
+      "description": "Unclear data retention requirements",
+      "severity": "medium",
+      "mitigation": "Define retention policy before development"
+    }
+  ],
+  "assumptions": [
+    {
+      "description": "Third-party API access is available",
+      "validation_needed": true
+    },
+    {
+      "description": "Users have existing accounts with ad platforms",
+      "validation_needed": true
+    }
+  ],
+  "ambiguities": [
+    {
+      "location": "Line 50",
+      "issue": "undefined performance metric",
+      "suggested_clarification": "Define specific performance targets for API response times, dashboard rendering"
+    }
+  ]
+}

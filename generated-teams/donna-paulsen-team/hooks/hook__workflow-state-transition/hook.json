@@ -1,0 +1,15 @@
+{
+  "description": "Validates workflow state transitions in context.md to prevent invalid workflow state changes",
+  "events": [
+    {
+      "event": "PreToolUse",
+      "matcher": "Write|Edit",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/workflow-state-transition.py\""
+        }
+      ]
+    }
+  ]
+}

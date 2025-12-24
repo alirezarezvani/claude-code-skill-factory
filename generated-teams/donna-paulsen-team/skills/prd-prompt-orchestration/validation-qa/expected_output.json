@@ -1,0 +1,78 @@
+{
+  "metadata": {
+    "validated_at": "2024-12-24T10:15:00Z",
+    "total_prompts": 2,
+    "target_platform": "v0.dev"
+  },
+  "scores": {
+    "completeness": {
+      "score": 18,
+      "max": 25,
+      "details": "Missing 1 MUST, 1 SHOULD features"
+    },
+    "clarity": {
+      "score": 22,
+      "max": 25,
+      "details": "1 ambiguous phrase detected"
+    },
+    "consistency": {
+      "score": 25,
+      "max": 25,
+      "details": "Perfect alignment"
+    },
+    "executability": {
+      "score": 15,
+      "max": 25,
+      "details": "2 executability issues"
+    },
+    "overall": {
+      "score": 80,
+      "max": 100,
+      "percentage": 80
+    }
+  },
+  "issues": [
+    {
+      "category": "completeness",
+      "severity": "critical",
+      "prompt_step": null,
+      "description": "MUST feature not covered: User authentication with SSO",
+      "recommendation": "Add prompt to address: User authentication with SSO"
+    },
+    {
+      "category": "completeness",
+      "severity": "high",
+      "prompt_step": null,
+      "description": "SHOULD feature not covered: Export reports to PDF",
+      "recommendation": "Consider adding prompt or document deferral: Export reports to PDF"
+    },
+    {
+      "category": "clarity",
+      "severity": "medium",
+      "prompt_step": 2,
+      "description": "Ambiguous language in step 2",
+      "recommendation": "Replace vague terms with specific requirements"
+    },
+    {
+      "category": "executability",
+      "severity": "critical",
+      "prompt_step": 2,
+      "description": "Dependency 'ClicksCard' not found in earlier steps",
+      "recommendation": "Add prompt for 'ClicksCard' before step 3 or remove dependency"
+    },
+    {
+      "category": "executability",
+      "severity": "medium",
+      "prompt_step": 2,
+      "description": "Step 2 lacks clear action verb",
+      "recommendation": "Start prompt with 'Create', 'Build', 'Implement', etc."
+    }
+  ],
+  "approval_status": "CONDITIONAL",
+  "recommendations": [
+    "Review all issues and recommendations",
+    "Address critical and high-severity issues",
+    "Re-run validation after fixes",
+    "Fair quality - review and fix high-severity issues"
+  ]
+}

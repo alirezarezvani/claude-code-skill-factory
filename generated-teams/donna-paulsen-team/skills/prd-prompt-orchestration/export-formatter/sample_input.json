@@ -1,0 +1,72 @@
+{
+  "metadata": {
+    "generated_at": "2024-12-24T10:20:00Z",
+    "version": "1.0.0"
+  },
+  "prd": {
+    "metadata": {
+      "prd_title": "SARA Analytics Dashboard"
+    },
+    "business_intent": {
+      "problem_statement": "Marketing teams struggle with scattered campaign data.",
+      "value_proposition": "Unified analytics dashboard for all ad platforms."
+    }
+  },
+  "architecture": {
+    "metadata": {
+      "total_components": 8
+    },
+    "component_tree": {
+      "name": "App",
+      "type": "layout"
+    },
+    "build_sequence": [
+      {"step": 1, "component": "LayoutShell", "depends_on": []},
+      {"step": 2, "component": "MetricsDashboard", "depends_on": ["LayoutShell"]}
+    ]
+  },
+  "prompts": {
+    "metadata": {
+      "total_prompts": 2,
+      "target_platform": "v0.dev"
+    },
+    "system_prompt": {
+      "title": "Project Context",
+      "prompt": "Build SARA Analytics Dashboard using React, Tailwind CSS, shadcn/ui. Focus on marketing metrics visualization."
+    },
+    "prompts": [
+      {
+        "step": 1,
+        "name": "LayoutShell",
+        "prompt": "Create a layout component with header and main content area. Use Tailwind for responsive design.",
+        "depends_on": [],
+        "expected_output": ["LayoutShell.tsx", "Header.tsx"]
+      },
+      {
+        "step": 2,
+        "name": "MetricsDashboard",
+        "prompt": "Build a dashboard to display marketing metrics cards. Include ImpressionsCard and ClicksCard.",
+        "depends_on": ["LayoutShell"],
+        "expected_output": ["MetricsDashboard.tsx"]
+      }
+    ]
+  },
+  "validation": {
+    "metadata": {
+      "validated_at": "2024-12-24T10:18:00Z"
+    },
+    "scores": {
+      "completeness": {"score": 23, "max": 25, "details": "All features covered"},
+      "clarity": {"score": 24, "max": 25, "details": "Clear prompts"},
+      "consistency": {"score": 25, "max": 25, "details": "Perfect alignment"},
+      "executability": {"score": 24, "max": 25, "details": "All prompts executable"},
+      "overall": {"score": 96, "max": 100, "percentage": 96}
+    },
+    "issues": [],
+    "approval_status": "APPROVED",
+    "recommendations": [
+      "Prompt sequence is production-ready",
+      "All critical requirements addressed"
+    ]
+  }
+}

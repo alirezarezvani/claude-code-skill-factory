@@ -1,0 +1,91 @@
+{
+  "architecture": {
+    "metadata": {
+      "total_components": 15,
+      "max_depth": 4
+    },
+    "component_tree": {
+      "name": "App",
+      "type": "layout",
+      "children": [
+        {
+          "name": "LayoutShell",
+          "type": "layout",
+          "children": [
+            {"name": "Header", "type": "navigation", "children": []},
+            {"name": "MainContent", "type": "container", "children": [
+              {
+                "name": "MetricsDashboard",
+                "type": "container",
+                "children": [
+                  {"name": "ImpressionsCard", "type": "data"},
+                  {"name": "ClicksCard", "type": "data"},
+                  {"name": "ConversionsCard", "type": "data"}
+                ]
+              }
+            ]}
+          ]
+        }
+      ]
+    },
+    "build_sequence": [
+      {
+        "step": 1,
+        "component": "LayoutShell",
+        "description": "Main layout with header and content area",
+        "depends_on": [],
+        "estimated_prompts": 1
+      },
+      {
+        "step": 2,
+        "component": "ImpressionsCard",
+        "description": "Display impressions metric",
+        "depends_on": [],
+        "estimated_prompts": 1
+      },
+      {
+        "step": 3,
+        "component": "MetricsDashboard",
+        "description": "Display key metrics dashboard",
+        "depends_on": ["ImpressionsCard", "ClicksCard", "ConversionsCard"],
+        "estimated_prompts": 2
+      }
+    ],
+    "patterns": [
+      {
+        "name": "DataCard",
+        "usage": 3,
+        "components": ["ImpressionsCard", "ClicksCard", "ConversionsCard"]
+      }
+    ]
+  },
+  "prd_analysis": {
+    "metadata": {
+      "prd_title": "SARA Analytics Dashboard",
+      "confidence_score": 0.85
+    },
+    "business_intent": {
+      "problem_statement": "Marketing teams struggle to understand campaign performance across multiple platforms.",
+      "value_proposition": "Unified analytics dashboard aggregating data from multiple ad platforms."
+    },
+    "personas": [
+      {
+        "name": "Marketing Manager",
+        "role": "Marketing Manager",
+        "goals": ["See ROI across campaigns", "Export reports"]
+      },
+      {
+        "name": "Marketing Analyst",
+        "role": "Marketing Analyst",
+        "goals": ["Deep dive metrics", "Custom reports"]
+      }
+    ]
+  },
+  "tech_stack": {
+    "framework": "React",
+    "styling": "Tailwind CSS",
+    "components": "shadcn/ui",
+    "state": "Zustand",
+    "icons": "Lucide React"
+  }
+}

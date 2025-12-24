@@ -16,6 +16,7 @@ The **factory-guide** agent asks what you need and delegates to specialist guide
 /build agent              # Interactive agent builder
 /build prompt             # Interactive prompt builder
 /build hook               # Interactive hook builder
+/build team               # Interactive team builder (NEW!)
 ```
 
 ### Shortcut 3: Use Ready-Made Skills
@@ -37,7 +38,7 @@ This toolkit includes **10 slash commands** and **5 interactive agents** to stre
 
 | Command | Purpose | Example |
 |---------|---------|---------|
-| `/build` | Interactive builder (skill/agent/prompt/hook) | `/build skill` or `/build hook` |
+| `/build` | Interactive builder (skill/agent/prompt/hook/team) | `/build skill` or `/build team` |
 | `/build-hook` | Build Claude Code hooks (Q&A, alias) | `/build-hook` |
 | `/validate-output` | Validate generated output + auto-ZIP | `/validate-output hook [path]` |
 | `/install-skill` | Install skills to Claude Code | `/install-skill [path]` |
@@ -107,7 +108,20 @@ Generate Claude Code hooks for workflow automation with:
 **Implementation**: [generated-skills/hook-factory/](generated-skills/hook-factory/)
 **Shortcut**: `/build hook` or "I want to build a hook"
 
-### 5. Slash Command Factory
+### 5. Teams Factory
+Generate multi-agent orchestration teams with:
+- 4+ specialized agents with shared context
+- Reusable skills across team members
+- Quality validation gates (≥90% approval)
+- Complete audit trail
+- Production-ready deployment
+
+**Template**: [TEAMS_FACTORY_PROMPT.md](documentation/templates/TEAMS_FACTORY_PROMPT.md)
+**Reference**: [generated-teams/donna-paulsen-team/](generated-teams/donna-paulsen-team/)
+**Shortcut**: Use template directly or `/build team`
+**Documentation**: [TEAMS_ARCHITECTURE.md](TEAMS_ARCHITECTURE.md), [TEAMS_BEST_PRACTICES.md](TEAMS_BEST_PRACTICES.md), [TEAMS_EXAMPLES.md](TEAMS_EXAMPLES.md)
+
+### 6. Slash Command Factory
 Create custom slash commands with:
 - 17 preset commands (business, development, documentation, analysis)
 - Three official Anthropic patterns (Simple, Multi-Phase, Agent-Style)
@@ -117,7 +131,7 @@ Create custom slash commands with:
 **Template**: [MASTER_SLASH_COMMANDS_PROMPT.md](documentation/templates/MASTER_SLASH_COMMANDS_PROMPT.md)
 **Shortcut**: Use template directly or `/build` with custom workflow
 
-### 6. Codex CLI Bridge
+### 7. Codex CLI Bridge
 Enable Claude Code ↔ Codex CLI interoperability with:
 - Automatic CLAUDE.md → AGENTS.md translation
 - Reference-based architecture (no duplication)
@@ -206,7 +220,9 @@ claude-code-skills-factory/
 ├── claude-skills-examples/                # 3 reference implementations
 ├── documentation/
 │   ├── references/                        # Official Anthropic examples
-│   └── templates/                         # 4 factory prompt templates
+│   └── templates/                         # 5 factory prompt templates
+├── generated-teams/                       # Multi-agent orchestration teams
+│   └── donna-paulsen-team/                # PRD → Prompt Sequence Orchestrator
 ├── generated-skills/                      # 9 production-ready skills
 │   ├── aws-solution-architect/            # AWS architecture & IaC
 │   ├── content-trend-researcher/          # Multi-platform content research

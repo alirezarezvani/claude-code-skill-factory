@@ -1,0 +1,93 @@
+{
+  "prompts": {
+    "metadata": {
+      "total_prompts": 3,
+      "target_platform": "v0.dev"
+    },
+    "system_prompt": {
+      "title": "Project Context",
+      "prompt": "Build SARA Analytics Dashboard using React, Tailwind CSS, shadcn/ui..."
+    },
+    "prompts": [
+      {
+        "step": 1,
+        "name": "LayoutShell",
+        "prompt": "Create a layout component that provides structure for child components. Description: Main layout with header and content area. Use Tailwind CSS for styling and ensure responsive design.",
+        "depends_on": [],
+        "expected_output": ["LayoutShell.tsx", "Header.tsx", "MainContent.tsx"],
+        "design_notes": {
+          "Component Library": "Use shadcn/ui when possible",
+          "Styling": "Tailwind CSS"
+        },
+        "constraints": [
+          "Use functional components with hooks",
+          "No class components"
+        ],
+        "platform_notes": "v0.dev: Browser-based React development with real-time preview"
+      },
+      {
+        "step": 2,
+        "name": "MetricsDashboard",
+        "prompt": "Build a dashboard container to display several metric cards. The dashboard should be responsive and handle loading states appropriately.",
+        "depends_on": ["ImpressionsCard", "ClicksCard"],
+        "expected_output": ["MetricsDashboard.tsx"],
+        "design_notes": {
+          "Component Library": "Use shadcn/ui when possible",
+          "Styling": "Tailwind CSS"
+        },
+        "constraints": ["Use functional components with hooks"],
+        "platform_notes": "v0.dev: Browser-based React development"
+      }
+    ]
+  },
+  "prd": {
+    "business_intent": {
+      "problem_statement": "Marketing teams struggle to understand campaign performance across multiple platforms.",
+      "value_proposition": "Unified analytics dashboard aggregating data from multiple ad platforms."
+    },
+    "features": {
+      "must_have": [
+        {
+          "id": "feat-1",
+          "description": "User authentication with SSO"
+        },
+        {
+          "id": "feat-2",
+          "description": "Display key metrics dashboard"
+        }
+      ],
+      "should_have": [
+        {
+          "id": "feat-3",
+          "description": "Export reports to PDF"
+        }
+      ]
+    },
+    "constraints": {
+      "technical": ["React frontend", "Tailwind CSS styling"]
+    }
+  },
+  "architecture": {
+    "component_tree": {
+      "name": "App",
+      "type": "layout"
+    },
+    "build_sequence": [
+      {
+        "step": 1,
+        "component": "LayoutShell",
+        "depends_on": []
+      },
+      {
+        "step": 2,
+        "component": "ImpressionsCard",
+        "depends_on": []
+      },
+      {
+        "step": 3,
+        "component": "MetricsDashboard",
+        "depends_on": ["ImpressionsCard", "ClicksCard"]
+      }
+    ]
+  }
+}

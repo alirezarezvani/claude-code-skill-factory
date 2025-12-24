@@ -1,0 +1,72 @@
+{
+  "metadata": {
+    "total_prompts": 4,
+    "target_platform": "v0.dev",
+    "generated_at": "2024-12-24T10:10:00Z"
+  },
+  "system_prompt": {
+    "title": "Project Context & Setup",
+    "prompt": "# Project: SARA Analytics Dashboard\n\n## Context\nYou are building a web application with the following context:\n\n**Problem**: Marketing teams struggle to understand campaign performance across multiple platforms.\n\n**Solution**: Unified analytics dashboard aggregating data from multiple ad platforms.\n\n## Technical Stack\n\n- **Framework**: React\n- **Styling**: Tailwind CSS\n- **Component Library**: shadcn/ui (https://ui.shadcn.com)\n- **State Management**: Zustand\n- **Icons**: Lucide React\n\n## Design Principles\n\n1. **Use shadcn/ui components**: Check if shadcn/ui has a suitable component first\n2. **Follow accessibility guidelines**: Keyboard navigable and screen-reader friendly\n3. **Mobile-first responsive**: Design for mobile first, enhance for larger screens\n4. **Clean, maintainable code**: Descriptive names, reusable logic, comments for complexity\n\n## Code Style\n\n- Use TypeScript for type safety\n- Follow React best practices (hooks, functional components)\n- Use Tailwind CSS utility classes for styling\n- Keep components small and focused\n- Extract reusable logic into custom hooks\n\n## User Personas\n\n**Marketing Manager**: Marketing Manager\n- Goals: See ROI across campaigns, Export reports\n\n**Marketing Analyst**: Marketing Analyst\n- Goals: Deep dive metrics, Custom reports",
+    "design_system": "https://ui.shadcn.com"
+  },
+  "prompts": [
+    {
+      "step": 1,
+      "name": "LayoutShell",
+      "prompt": "# Step 1: LayoutShell\n\n## Context\nThis is the first step. Create a new project.\n\n## Task\nCreate a layout component that provides structure for child components.\n\nDescription: Main layout with header and content area\n\nComponent name: LayoutShell\n\n## Expected Output\n- LayoutShell.tsx component file\n- Header.tsx component file\n- MainContent.tsx component file\n- Tailwind CSS utility classes for styling\n\n## Design Notes\n- **Component Library**: Use shadcn/ui when possible\n- **Styling**: Tailwind CSS\n- **Responsive**: Ensure mobile-responsive with breakpoints at sm(640px), md(768px), lg(1024px)\n- **Accessibility**: Include ARIA labels, keyboard navigation, and proper semantic HTML\n\n## Reference Examples\n- https://ui.shadcn.com/docs/components/navigation-menu - Navigation components\n\n## Constraints\n- Use functional components with hooks\n- No class components\n- Use Tailwind utility classes, avoid custom CSS\n- Optimize for performance (lazy loading, memoization where appropriate)\n- Include proper TypeScript types",
+      "depends_on": [],
+      "expected_output": [
+        "LayoutShell.tsx component file",
+        "Header.tsx component file",
+        "MainContent.tsx component file",
+        "Tailwind CSS utility classes for styling"
+      ],
+      "design_notes": {
+        "Component Library": "Use shadcn/ui when possible",
+        "Styling": "Tailwind CSS",
+        "Responsive": "Ensure mobile-responsive with breakpoints at sm(640px), md(768px), lg(1024px)",
+        "Accessibility": "Include ARIA labels, keyboard navigation, and proper semantic HTML"
+      },
+      "examples": [
+        "https://ui.shadcn.com/docs/components/navigation-menu - Navigation components"
+      ],
+      "constraints": [
+        "Use functional components with hooks",
+        "No class components",
+        "Use Tailwind utility classes, avoid custom CSS",
+        "Optimize for performance (lazy loading, memoization where appropriate)",
+        "Include proper TypeScript types"
+      ],
+      "platform_notes": "**v0.dev**: Browser-based React development with real-time preview\n\nLeverage: UI components, styling, responsive design\n\nNote: single file, frontend-only, no backend"
+    },
+    {
+      "step": 2,
+      "name": "ImpressionsCard",
+      "prompt": "# Step 2: ImpressionsCard\n\n## Context\nIn previous steps, we created: LayoutShell.\n\n## Task\nCreate a data display component that renders data in a user-friendly way.\n\nDescription: Display impressions metric\n\nComponent name: ImpressionsCard\n\n## Expected Output\n- ImpressionsCard.tsx component file\n- Tailwind CSS utility classes for styling\n\n## Design Notes\n- **Component Library**: Use shadcn/ui when possible\n- **Styling**: Tailwind CSS\n- **Responsive**: Ensure mobile-responsive with breakpoints at sm(640px), md(768px), lg(1024px)\n- **Accessibility**: Include ARIA labels, keyboard navigation, and proper semantic HTML\n\n## Reference Examples\n- https://ui.shadcn.com/docs/components/card - Card component reference\n- This component follows the 'DataCard' pattern\n- Template props: title, value, change, icon\n\n## Constraints\n- Use functional components with hooks\n- No class components\n- Use Tailwind utility classes, avoid custom CSS\n- Optimize for performance (lazy loading, memoization where appropriate)\n- Include proper TypeScript types",
+      "depends_on": [],
+      "expected_output": [
+        "ImpressionsCard.tsx component file",
+        "Tailwind CSS utility classes for styling"
+      ],
+      "design_notes": {
+        "Component Library": "Use shadcn/ui when possible",
+        "Styling": "Tailwind CSS",
+        "Responsive": "Ensure mobile-responsive with breakpoints at sm(640px), md(768px), lg(1024px)",
+        "Accessibility": "Include ARIA labels, keyboard navigation, and proper semantic HTML"
+      },
+      "examples": [
+        "https://ui.shadcn.com/docs/components/card - Card component reference",
+        "This component follows the 'DataCard' pattern",
+        "Template props: title, value, change, icon"
+      ],
+      "constraints": [
+        "Use functional components with hooks",
+        "No class components",
+        "Use Tailwind utility classes, avoid custom CSS",
+        "Optimize for performance (lazy loading, memoization where appropriate)",
+        "Include proper TypeScript types"
+      ],
+      "platform_notes": "**v0.dev**: Browser-based React development with real-time preview\n\nLeverage: UI components, styling, responsive design\n\nNote: single file, frontend-only, no backend"
+    }
+  ]
+}

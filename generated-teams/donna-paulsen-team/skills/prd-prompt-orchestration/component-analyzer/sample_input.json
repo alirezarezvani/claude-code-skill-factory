@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "prd_title": "SARA Analytics Dashboard",
+    "confidence_score": 0.85
+  },
+  "business_intent": {
+    "problem_statement": "Marketing teams struggle to understand campaign performance across multiple platforms. Data is scattered, requiring manual spreadsheet work for insights.",
+    "value_proposition": "Unified analytics dashboard aggregating data from Google Ads, Facebook Ads, and LinkedIn Ads into single view.",
+    "target_market": "Marketing teams, enterprise customers"
+  },
+  "personas": [
+    {
+      "name": "Marketing Manager",
+      "role": "Marketing Manager",
+      "goals": ["See ROI across all campaigns", "Export reports for executives"],
+      "pain_points": ["Multiple platform logins", "Scattered data"]
+    },
+    {
+      "name": "Marketing Analyst",
+      "role": "Marketing Analyst",
+      "goals": ["Deep dive metrics", "Custom reports", "Find underperforming ads"],
+      "pain_points": ["Manual aggregation", "Limited cross-platform insights"]
+    }
+  ],
+  "features": {
+    "must_have": [
+      {
+        "id": "feat-1",
+        "description": "User authentication with SSO for enterprise",
+        "priority": "MUST"
+      },
+      {
+        "id": "feat-2",
+        "description": "Connect to Google Ads, Facebook Ads, LinkedIn Ads APIs",
+        "priority": "MUST"
+      },
+      {
+        "id": "feat-3",
+        "description": "Display key metrics dashboard with impressions, clicks, conversions, cost",
+        "priority": "MUST"
+      },
+      {
+        "id": "feat-4",
+        "description": "Date range filtering for all data views",
+        "priority": "MUST"
+      }
+    ],
+    "should_have": [
+      {
+        "id": "feat-5",
+        "description": "Custom dashboard creation with drag-and-drop widgets",
+        "priority": "SHOULD"
+      },
+      {
+        "id": "feat-6",
+        "description": "Export reports to PDF and Excel formats",
+        "priority": "SHOULD"
+      }
+    ]
+  },
+  "constraints": {
+    "technical": ["React frontend", "10k concurrent users", "5-minute data refresh"],
+    "regulatory": ["GDPR compliance", "SOC2 compliance"]
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "metadata": {
+    "total_components": 15,
+    "max_depth": 4,
+    "generated_at": "2024-12-24T10:05:00Z"
+  },
+  "component_tree": {
+    "name": "App",
+    "type": "layout",
+    "description": "Root application component",
+    "props": {},
+    "children": [
+      {
+        "name": "LayoutShell",
+        "type": "layout",
+        "description": "Main layout with header, sidebar, and content area",
+        "children": [
+          {
+            "name": "Header",
+            "type": "navigation",
+            "description": "Navigation component for Header",
+            "children": []
+          },
+          {
+            "name": "Sidebar",
+            "type": "navigation",
+            "description": "Navigation component for Sidebar",
+            "children": []
+          },
+          {
+            "name": "MainContent",
+            "type": "container",
+            "description": "Main content area",
+            "children": [
+              {
+                "name": "Authentication",
+                "type": "element",
+                "description": "User authentication with SSO for enterprise",
+                "children": []
+              },
+              {
+                "name": "ApiConnection",
+                "type": "container",
+                "description": "API connection management",
+                "children": [
+                  {
+                    "name": "GoogleAdsConnection",
+                    "type": "element",
+                    "description": "Google Ads API connection"
+                  },
+                  {
+                    "name": "FacebookAdsConnection",
+                    "type": "element",
+                    "description": "Facebook Ads API connection"
+                  },
+                  {
+                    "name": "LinkedInAdsConnection",
+                    "type": "element",
+                    "description": "LinkedIn Ads API connection"
+                  }
+                ]
+              },
+              {
+                "name": "MetricsDashboard",
+                "type": "container",
+                "description": "Display key metrics dashboard with impressions, clicks, conversions, cost",
+                "children": [
+                  {
+                    "name": "ImpressionsCard",
+                    "type": "data",
+                    "description": "Display impressions metric"
+                  },
+                  {
+                    "name": "ClicksCard",
+                    "type": "data",
+                    "description": "Display clicks metric"
+                  },
+                  {
+                    "name": "ConversionsCard",
+                    "type": "data",
+                    "description": "Display conversions metric"
+                  },
+                  {
+                    "name": "CostCard",
+                    "type": "data",
+                    "description": "Display cost metric"
+                  }
+                ]
+              },
+              {
+                "name": "DateRangeFilter",
+                "type": "element",
+                "description": "Date range filtering for all data views",
+                "children": []
+              },
+              {
+                "name": "CustomDashboard",
+                "type": "container",
+                "description": "Custom dashboard creation with drag-and-drop widgets",
+                "children": []
+              },
+              {
+                "name": "ReportExport",
+                "type": "container",
+                "description": "Export reports to PDF and Excel formats",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "dependencies": [
+    {
+      "component": "LayoutShell",
+      "depends_on": ["Header", "Sidebar", "MainContent"],
+      "reason": "Contains Header, Sidebar, MainContent as child",
+      "type": "composition"
+    },
+    {
+      "component": "MainContent",
+      "depends_on": ["Authentication", "MetricsDashboard", "DateRangeFilter"],
+      "reason": "Displays data from child components",
+      "type": "data_dependency"
+    },
+    {
+      "component": "MetricsDashboard",
+      "depends_on": ["ImpressionsCard", "ClicksCard", "ConversionsCard", "CostCard"],
+      "reason": "Contains metric card components",
+      "type": "composition"
+    },
+    {
+      "component": "ApiConnection",
+      "depends_on": ["GoogleAdsConnection", "FacebookAdsConnection", "LinkedInAdsConnection"],
+      "reason": "Contains API connection components",
+      "type": "composition"
+    }
+  ],
+  "data_models": [
+    {
+      "name": "Campaign",
+      "fields": [
+        {"name": "id", "type": "string", "required": true},
+        {"name": "name", "type": "string", "required": true},
+        {"name": "status", "type": "enum", "required": true, "constraints": {"values": ["active", "paused", "completed"]}},
+        {"name": "budget", "type": "number", "required": false},
+        {"name": "platform", "type": "string", "required": true},
+        {"name": "createdAt", "type": "string", "required": true}
+      ],
+      "relationships": [
+        {"target": "Metrics", "type": "one-to-many"}
+      ],
+      "primary_key": "id",
+      "description": "Campaign data model"
+    },
+    {
+      "name": "Metrics",
+      "fields": [
+        {"name": "id", "type": "string", "required": true},
+        {"name": "campaignId", "type": "string", "required": true},
+        {"name": "impressions", "type": "number", "required": true},
+        {"name": "clicks", "type": "number", "required": true},
+        {"name": "conversions", "type": "number", "required": true},
+        {"name": "cost", "type": "number", "required": true},
+        {"name": "date", "type": "string", "required": true}
+      ],
+      "relationships": [
+        {"target": "Campaign", "type": "many-to-one"}
+      ],
+      "primary_key": "id",
+      "description": "Metrics data model"
+    },
+    {
+      "name": "User",
+      "fields": [
+        {"name": "id", "type": "string", "required": true},
+        {"name": "name", "type": "string", "required": true},
+        {"name": "email", "type": "string", "required": true},
+        {"name": "role", "type": "string", "required": false},
+        {"name": "ssoProvider", "type": "string", "required": false},
+        {"name": "createdAt", "type": "string", "required": true}
+      ],
+      "relationships": [],
+      "primary_key": "id",
+      "description": "User data model"
+    }
+  ],
+  "build_sequence": [
+    {
+      "step": 1,
+      "component": "LayoutShell",
+      "description": "Main layout with header, sidebar, and content area",
+      "depends_on": [],
+      "estimated_prompts": 1,
+      "parallel_group": 3
+    },
+    {
+      "step": 2,
+      "component": "Header",
+      "description": "Navigation component for Header",
+      "depends_on": [],
+      "estimated_prompts": 1,
+      "parallel_group": 2
+    },
+    {
+      "step": 3,
+      "component": "Sidebar",
+      "description": "Navigation component for Sidebar",
+      "depends_on": [],
+      "estimated_prompts": 1,
+      "parallel_group": 2
+    },
+    {
+      "step": 4,
+      "component": "Authentication",
+      "description": "User authentication with SSO for enterprise",
+      "depends_on": [],
+      "estimated_prompts": 2,
+      "parallel_group": 2
+    },
+    {
+      "step": 5,
+      "component": "ImpressionsCard",
+      "description": "Display impressions metric",
+      "depends_on": [],
+      "estimated_prompts": 1,
+      "parallel_group": 1
+    },
+    {
+      "step": 6,
+      "component": "ClicksCard",
+      "description": "Display clicks metric",
+      "depends_on": [],
+      "estimated_prompts": 1,
+      "parallel_group": 1
+    },
+    {
+      "step": 7,
+      "component": "ConversionsCard",
+      "description": "Display conversions metric",
+      "depends_on": [],
+      "estimated_prompts": 1,
+      "parallel_group": 1
+    },
+    {
+      "step": 8,
+      "component": "CostCard",
+      "description": "Display cost metric",
+      "depends_on": [],
+      "estimated_prompts": 1,
+      "parallel_group": 1
+    },
+    {
+      "step": 9,
+      "component": "MetricsDashboard",
+      "description": "Display key metrics dashboard with impressions, clicks, conversions, cost",
+      "depends_on": ["ImpressionsCard", "ClicksCard", "ConversionsCard", "CostCard"],
+      "estimated_prompts": 2,
+      "parallel_group": 1
+    },
+    {
+      "step": 10,
+      "component": "DateRangeFilter",
+      "description": "Date range filtering for all data views",
+      "depends_on": [],
+      "estimated_prompts": 1,
+      "parallel_group": 1
+    }
+  ],
+  "patterns": [
+    {
+      "name": "DataCard",
+      "usage": 4,
+      "components": ["ImpressionsCard", "ClicksCard", "ConversionsCard", "CostCard"],
+      "template_props": {
+        "title": "string",
+        "value": "number",
+        "change": "number (optional)",
+        "icon": "string (optional)"
+      }
+    }
+  ]
+}
