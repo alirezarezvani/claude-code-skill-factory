@@ -1,3 +1,7 @@
+---
+description: Start building custom skills, prompts, agents, or hooks using factory templates.
+---
+
 # /build - Start Building Skills, Prompts, Agents, or Hooks
 
 **Quick access to the factory-guide orchestrator for building custom Skills, Prompts, Agents, or Hooks.**

@@ -1,3 +1,7 @@
+---
+description: Interactive guide to create custom Claude Code hooks with Q&A workflow.
+---
+
 # /build-hook - Build Custom Claude Code Hooks
 
 **Interactive guide for creating custom hooks with Q&A workflow and automatic validation.**

@@ -1,3 +1,7 @@
+---
+description: Validate generated skills, prompts, agents, or hooks for correct formatting.
+---
+
 # /validate-output - Validate Generated Skills, Prompts, Agents, or Hooks
 
 **Check that your generated output is properly formatted and ready to use.**

@@ -1,3 +1,7 @@
+---
+description: Show factory build progress, validated artifacts, and installation status.
+---
+
 # /factory-status - Check Factory Build Progress
 
 **See what you've built, what's validated, what's installed, and what's next.**
