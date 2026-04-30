@@ -250,13 +250,13 @@ Generating your hook with the hook-factory skill..."
 Use Bash tool to run hook-factory:
 
 ```bash
-cd /Users/rezarezvani/projects/claude-code-skills-factory && python3 generated-skills/hook-factory/hook_factory.py -r "[Combined Q1 + Q5 into natural language request]"
+cd "$(pwd)" && python3 generated-skills/hook-factory/hook_factory.py -r "[Combined Q1 + Q5 into natural language request]"
 ```
 
 OR if matches a template:
 
 ```bash
-cd /Users/rezarezvani/projects/claude-code-skills-factory && python3 generated-skills/hook-factory/hook_factory.py -t [template_name] -l [language]
+cd "$(pwd)" && python3 generated-skills/hook-factory/hook_factory.py -t [template_name] -l [language]
 ```
 
 ### Step 3: Validate Generated Hook
