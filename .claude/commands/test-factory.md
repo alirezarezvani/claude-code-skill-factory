@@ -1,3 +1,7 @@
+---
+description: Test generated skills or agents for correct functionality.
+---
+
 # /test-factory - Test Generated Skills or Agents
 
 **Quick testing helper for generated skills and agents to ensure they work correctly.**

@@ -1,3 +1,7 @@
+---
+description: Regenerate AGENTS.md from CLAUDE.md using codex-cli-bridge.
+---
+
 # /sync-agents-md - Regenerate AGENTS.md from CLAUDE.md
 
 **Synchronize AGENTS.md with current CLAUDE.md using the codex-cli-bridge skill.**
