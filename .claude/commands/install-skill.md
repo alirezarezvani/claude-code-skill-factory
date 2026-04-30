@@ -1,3 +1,7 @@
+---
+description: Install generated skills or agents to correct locations.
+---
+
 # /install-skill - Install Generated Skills or Agents
 
 **Step-by-step guide to install your generated skills and agents to the correct locations.**

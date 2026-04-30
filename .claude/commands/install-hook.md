@@ -1,3 +1,7 @@
+---
+description: Install a generated hook to Claude Code settings.
+---
+
 # /install-hook - Install Generated Hook to Settings
 
 **Install a generated hook to Claude Code settings (user-level or project-level).**
