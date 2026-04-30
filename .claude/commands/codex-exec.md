@@ -1,3 +1,7 @@
+---
+description: Execute Codex CLI commands from Claude Code with proper syntax.
+---
+
 # /codex-exec - Execute Codex CLI Commands
 
 **Easy wrapper for running Codex CLI commands from Claude Code with proper syntax.**
