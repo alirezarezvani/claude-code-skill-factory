@@ -1,9 +1,15 @@
 {
-  "platform": "instagram",
+  "platform": "x",
   "total_spend": 500,
+  "source": {
+    "exporter": "Xquik",
+    "collected_at": "2026-06-17T06:30:00Z",
+    "query": "brand campaign posts"
+  },
   "posts": [
     {
-      "post_id": "post_001",
+      "post_id": "x_001",
+      "post_url": "https://x.com/example/status/1001",
       "content_type": "image",
       "likes": 342,
       "comments": 28,
@@ -15,7 +21,8 @@
       "posted_at": "2025-10-15T14:30:00Z"
     },
     {
-      "post_id": "post_002",
+      "post_id": "x_002",
+      "post_url": "https://x.com/example/status/1002",
       "content_type": "video",
       "likes": 587,
       "comments": 42,
@@ -27,7 +34,8 @@
       "posted_at": "2025-10-16T18:45:00Z"
     },
     {
-      "post_id": "post_003",
+      "post_id": "x_003",
+      "post_url": "https://x.com/example/status/1003",
       "content_type": "carousel",
       "likes": 298,
       "comments": 19,
