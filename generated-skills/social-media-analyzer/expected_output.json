@@ -1,4 +1,9 @@
 {
+  "source": {
+    "exporter": "Xquik",
+    "collected_at": "2026-06-17T06:30:00Z",
+    "query": "brand campaign posts"
+  },
   "campaign_metrics": {
     "platform": "x",
     "total_posts": 3,

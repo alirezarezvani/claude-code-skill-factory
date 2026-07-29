@@ -20,6 +20,7 @@ class SocialMediaMetricsCalculator:
         self.platform = campaign_data.get('platform', 'unknown')
         self.posts = campaign_data.get('posts', [])
         self.total_spend = campaign_data.get('total_spend', 0)
+        self.source = campaign_data.get('source', {})
         self.metrics = {}
 
     def safe_divide(self, numerator: float, denominator: float, default: float = 0.0) -> float:
@@ -145,6 +146,7 @@ class SocialMediaMetricsCalculator:
     def analyze_all(self) -> Dict[str, Any]:
         """Run complete analysis."""
         return {
+            'source': self.source,
             'campaign_metrics': self.calculate_campaign_metrics(),
             'roi_metrics': self.calculate_roi_metrics(),
             'top_posts': self.identify_top_posts()
