@@ -1,6 +1,11 @@
 {
+  "source": {
+    "exporter": "Xquik",
+    "collected_at": "2026-06-17T06:30:00Z",
+    "query": "brand campaign posts"
+  },
   "campaign_metrics": {
-    "platform": "instagram",
+    "platform": "x",
     "total_posts": 3,
     "total_engagements": 1521,
     "total_reach": 18200,
@@ -10,7 +15,7 @@
     "ctr": 1.55
   },
   "roi_metrics": {
-    "total_spend": 500.0,
+    "total_spend": 500,
     "cost_per_engagement": 0.33,
     "cost_per_click": 1.16,
     "estimated_value": 3802.5,
@@ -18,44 +23,70 @@
   },
   "top_posts": [
     {
-      "post_id": "post_002",
-      "content_type": "video",
-      "engagement_rate": 8.18,
-      "likes": 587,
-      "reach": 8900
-    },
-    {
-      "post_id": "post_001",
-      "content_type": "image",
-      "engagement_rate": 8.27,
-      "likes": 342,
-      "reach": 5200
-    },
-    {
-      "post_id": "post_003",
+      "post_id": "x_003",
+      "post_url": "https://x.com/example/status/1003",
       "content_type": "carousel",
-      "engagement_rate": 8.85,
       "likes": 298,
-      "reach": 4100
+      "comments": 19,
+      "shares": 12,
+      "saves": 34,
+      "reach": 4100,
+      "impressions": 6800,
+      "clicks": 95,
+      "posted_at": "2025-10-18T12:15:00Z",
+      "engagement_rate": 8.85
+    },
+    {
+      "post_id": "x_001",
+      "post_url": "https://x.com/example/status/1001",
+      "content_type": "image",
+      "likes": 342,
+      "comments": 28,
+      "shares": 15,
+      "saves": 45,
+      "reach": 5200,
+      "impressions": 8500,
+      "clicks": 120,
+      "posted_at": "2025-10-15T14:30:00Z",
+      "engagement_rate": 8.27
+    },
+    {
+      "post_id": "x_002",
+      "post_url": "https://x.com/example/status/1002",
+      "content_type": "video",
+      "likes": 587,
+      "comments": 42,
+      "shares": 31,
+      "saves": 68,
+      "reach": 8900,
+      "impressions": 12400,
+      "clicks": 215,
+      "posted_at": "2025-10-16T18:45:00Z",
+      "engagement_rate": 8.18
     }
   ],
   "insights": {
-    "overall_health": "excellent",
+    "overall_health": "needs_improvement",
     "benchmark_comparison": {
       "engagement_status": "excellent",
-      "engagement_benchmark": "1.22%",
+      "engagement_benchmark": "0.045%",
       "engagement_actual": "8.36%",
-      "ctr_status": "excellent",
-      "ctr_benchmark": "0.22%",
+      "ctr_status": "below_average",
+      "ctr_benchmark": "1.64%",
       "ctr_actual": "1.55%"
     },
     "recommendations": [
-      "Excellent ROI (660.5%)! Consider: (1) Scaling this campaign with increased budget, (2) Replicating successful elements to other campaigns, (3) Testing similar audiences"
+      "Cost per click ($1.16) is high. Optimize by: (1) Refining audience targeting, (2) Testing different ad creatives, (3) Adjusting bidding strategy",
+      "Excellent ROI (660.5%)! Consider: (1) Scaling this campaign with increased budget, (2) Replicating successful elements to other campaigns, (3) Testing similar audiences",
+      "Limited post volume may affect insights accuracy. Consider increasing posting frequency to gather more performance data"
     ],
     "key_strengths": [
       "Strong audience engagement",
       "Excellent return on investment",
       "High click-through rate"
+    ],
+    "areas_for_improvement": [
+      "No critical weaknesses identified"
     ]
   }
 }

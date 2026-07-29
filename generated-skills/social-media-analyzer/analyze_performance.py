@@ -13,6 +13,7 @@ class PerformanceAnalyzer:
     BENCHMARKS = {
         'facebook': {'engagement_rate': 0.09, 'ctr': 0.90},
         'instagram': {'engagement_rate': 1.22, 'ctr': 0.22},
+        'x': {'engagement_rate': 0.045, 'ctr': 1.64},
         'twitter': {'engagement_rate': 0.045, 'ctr': 1.64},
         'linkedin': {'engagement_rate': 0.54, 'ctr': 0.39},
         'tiktok': {'engagement_rate': 5.96, 'ctr': 1.00}

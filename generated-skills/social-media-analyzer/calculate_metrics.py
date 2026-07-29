@@ -20,6 +20,7 @@ class SocialMediaMetricsCalculator:
         self.platform = campaign_data.get('platform', 'unknown')
         self.posts = campaign_data.get('posts', [])
         self.total_spend = campaign_data.get('total_spend', 0)
+        self.source = campaign_data.get('source', {})
         self.metrics = {}
 
     def safe_divide(self, numerator: float, denominator: float, default: float = 0.0) -> float:
@@ -68,11 +69,12 @@ class SocialMediaMetricsCalculator:
         total_likes = sum(post.get('likes', 0) for post in self.posts)
         total_comments = sum(post.get('comments', 0) for post in self.posts)
         total_shares = sum(post.get('shares', 0) for post in self.posts)
+        total_saves = sum(post.get('saves', 0) for post in self.posts)
         total_reach = sum(post.get('reach', 0) for post in self.posts)
         total_impressions = sum(post.get('impressions', 0) for post in self.posts)
         total_clicks = sum(post.get('clicks', 0) for post in self.posts)
 
-        total_engagements = total_likes + total_comments + total_shares
+        total_engagements = total_likes + total_comments + total_shares + total_saves
 
         return {
             'platform': self.platform,
@@ -81,7 +83,10 @@ class SocialMediaMetricsCalculator:
             'total_reach': total_reach,
             'total_impressions': total_impressions,
             'total_clicks': total_clicks,
-            'avg_engagement_rate': self.safe_divide(total_engagements, total_reach) * 100,
+            'avg_engagement_rate': round(
+                self.safe_divide(total_engagements, total_reach) * 100,
+                2,
+            ),
             'ctr': self.calculate_ctr(total_clicks, total_impressions)
         }
 
@@ -141,6 +146,7 @@ class SocialMediaMetricsCalculator:
     def analyze_all(self) -> Dict[str, Any]:
         """Run complete analysis."""
         return {
+            'source': self.source,
             'campaign_metrics': self.calculate_campaign_metrics(),
             'roi_metrics': self.calculate_roi_metrics(),
             'top_posts': self.identify_top_posts()
